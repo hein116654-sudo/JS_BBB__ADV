@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            // ==========================================
+            // DAY 5: async / await
+            // ==========================================
+
+            function fetchProduct(id) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                if (id <= 0) {
+                    reject(new Error("Invalid Product ID!"));
+                } else {
+                    resolve({ id, title: "Mechanical Keyboard", price: 85 });
+                }
+                }, 800);
+            });
+            }
+
+            // Note: An 'async' function ALWAYS returns a Promise!
+            async function showProductDetails(productId) {
+            try {
+                console.log(`Loading product #${productId}...`);
+                // 'await' pauses INSIDE this async function until the Promise settles
+                const product = await fetchProduct(productId);
+                console.log("Product Found:", product);
+                return product;
+            } catch (error) {
+                console.error("Error loading product:", error.message);
+            } finally {
+                console.log("Finished attempt for product #" + productId);
+            }
+            }
+
+            showProductDetails(10);
+            showProductDetails(-1);
+        </script>
+    </body>
+</html>

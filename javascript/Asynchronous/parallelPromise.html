@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<head>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            // ==========================================
+            // DAY 6: Promise.all, allSettled, race, any
+            // ==========================================
+
+            const fastSuccess = new Promise(res => setTimeout(() => res("Fast OK (300ms)"), 300));
+            const slowSuccess = new Promise(res => setTimeout(() => res("Slow OK (800ms)"), 800));
+            const quickFail = new Promise((_, rej) => setTimeout(() => rej(new Error("Quick Fail (200ms)")), 200));
+
+            async function testCombinators() {
+            // 1. Promise.all -> Waits for ALL to succeed. Fails IMMEDIATELY if ANY rejects!
+            try {
+                const allResults = await Promise.all([fastSuccess, slowSuccess]);
+                console.log("1a. Promise.all (All OK):", allResults);
+
+                await Promise.all([fastSuccess, quickFail]); // Will reject!
+            } catch (err) {
+                console.log("1b. Promise.all (Failed fast):", err.message);
+            }
+
+            // 2. Promise.allSettled -> Waits for ALL to finish (never rejects; gives status report)
+            const settledResults = await Promise.allSettled([fastSuccess, quickFail]);
+            console.log("2. Promise.allSettled:", settledResults);
+
+            // 3. Promise.race -> Returns the FIRST Promise to settle (whether fulfilled OR rejected)
+            try {
+                const winner = await Promise.race([fastSuccess, quickFail]);
+                console.log("3. Promise.race winner:", winner);
+            } catch (err) {
+                console.log("3. Promise.race (First settled was a rejection):", err.message);
+            }
+
+            // 4. Promise.any -> Returns the FIRST Promise to FULFILL (ignores rejections unless ALL fail)
+            try {
+                const firstSuccess = await Promise.any([quickFail, fastSuccess, slowSuccess]);
+                console.log("4. Promise.any (First success):", firstSuccess);
+            } catch (err) {
+                console.log("4. Promise.any (All failed):", err);
+            }
+            }
+
+            testCombinators();
+        </script>
+    </body>
+</head>

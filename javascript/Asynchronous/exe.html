@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            // ==========================================
+            // DAY 7: Week 11 Review & Exercises
+            // ==========================================
+
+            // Helper functions simulating API calls
+            function getUser(shouldFail = false) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                if (shouldFail) {
+                    reject(new Error("Server Error: Could not fetch user!"));
+                } else {
+                    resolve({ id: 1, name: "Hein" });
+                }
+                }, 1000);
+            });
+            }
+
+            function getUserPosts(userId) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                resolve([
+                    { postId: 101, title: "Learning Async JS" },
+                    { postId: 102, title: "Mastering Promises" }
+                ]);
+                }, 1000);
+            });
+            }
+
+            function getUserNotifications(userId) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                resolve(["New comment", "New follower"]);
+                }, 1000);
+            });
+            }
+
+
+            // ------------------------------------------
+            // CONCEPT 1: Promise Lifecycle (pending -> fulfilled / rejected)
+            // ------------------------------------------
+            function demoLifecycle() {
+            console.log("=== 1. PROMISE LIFECYCLE ===");
+            const p = new Promise((resolve, reject) => {
+                setTimeout(() => {
+                resolve("Resolved Value");
+                reject(new Error("Ignored!")); // Cannot change state once settled!
+                }, 300);
+            });
+
+            console.log("Immediately after creation:", p); // Promise { <pending> }
+            return p.then((val) => {
+                console.log("After settling:", p); // Promise { 'Resolved Value' }
+                console.log("Received:", val);
+            });
+            }
+
+
+            // ------------------------------------------
+            // CONCEPT 2: Resolve vs Reject (User's Exercise)
+            // ------------------------------------------
+            async function displayUser(shouldFail = false) {
+            try {
+                const user = await getUser(shouldFail);
+                console.log("Resolved User:", user);
+            } catch (error) {
+                console.error("Rejected Error caught:", error.message);
+            }
+            }
+
+
+            // ------------------------------------------
+            // CONCEPT 3: Await Behavior (Non-blocking!)
+            // 'await' pauses ONLY inside the async function, NOT the whole program!
+            // ------------------------------------------
+            async function demoAwaitBehavior() {
+            console.log("\n=== 3. AWAIT BEHAVIOR (NON-BLOCKING) ===");
+            console.log("A. Before calling displayUser()");
+
+            const promise = displayUser(false); // Starts async work (takes 1s)
+            console.log("B. Right after calling displayUser() -> Main thread is NOT blocked!");
+
+            await promise; // Wait here before moving to next exercise
+            console.log("C. Now displayUser() has finished.");
+            }
+
+
+            // ------------------------------------------
+            // CONCEPT 4: Error Propagation
+            // Errors bubble up automatically across async functions until a catch() handles them!
+            // ------------------------------------------
+            async function fetchUserProfile() {
+            // No try/catch here! If getUser(true) rejects, it propagates up to loadApp()
+            const user = await getUser(true);
+            const posts = await getUserPosts(user.id);
+            return { user, posts };
+            }
+
+            async function demoErrorPropagation() {
+            console.log("\n=== 4. ERROR PROPAGATION ===");
+            try {
+                const profile = await fetchUserProfile();
+                console.log(profile);
+            } catch (error) {
+                // Catches the rejection that originated deep inside getUser(true)!
+                console.error("Caught propagated error at top level:", error.message);
+            }
+            }
+
+
+            // ------------------------------------------
+            // CONCEPT 5: Sequential vs Parallel Execution
+            // ------------------------------------------
+            async function demoSequentialVsParallel() {
+            console.log("\n=== 5. SEQUENTIAL vs PARALLEL ===");
+
+            // A. SEQUENTIAL (Each await waits for the previous one -> ~3000ms total)
+            const seqStart = Date.now();
+            const user1 = await getUser();                     // ~1000ms
+            const posts1 = await getUserPosts(user1.id);       // ~1000ms
+            const notifs1 = await getUserNotifications(user1.id); // ~1000ms
+            console.log(`Sequential took: ~${Date.now() - seqStart}ms`, {
+                user: user1.name,
+                posts: posts1.length,
+                notifs: notifs1.length
+            });
+
+            // B. PARALLEL (Independent tasks start together with Promise.all -> ~1000ms total!)
+            const parStart = Date.now();
+            const user2 = await getUser(); // Need user.id first (~1000ms)
+            const [posts2, notifs2] = await Promise.all([
+                getUserPosts(user2.id),        // Runs at the SAME time
+                getUserNotifications(user2.id) // Runs at the SAME time
+            ]);
+            console.log(`Parallel (Posts + Notifs together) took: ~${Date.now() - parStart}ms`, {
+                user: user2.name,
+                posts: posts2.length,
+                notifs: notifs2.length
+            });
+            }
+
+
+            // Run all 5 demonstrations cleanly in order
+            async function runAll() {
+            await demoLifecycle();
+
+            console.log("\n=== 2. RESOLVE vs REJECT ===");
+            await displayUser(false); // Resolves
+            await displayUser(true);  // Rejects
+
+            await demoAwaitBehavior();
+            await demoErrorPropagation();
+            await demoSequentialVsParallel();
+            }
+
+            runAll();
+        </script>
+    </body>
+</html>

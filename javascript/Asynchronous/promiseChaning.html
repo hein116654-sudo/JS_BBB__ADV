@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+
+        </title>
+    </head>
+    <body>
+        <script>
+            //Promise Chaining
+
+            function step1Login(username) {
+            return new Promise((resolve) => {
+                setTimeout(() => resolve({ userId: 1, name: username }), 500);
+            });
+            }
+
+            function step2GetPermissions(user) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                if (!user.userId) {
+                    reject(new Error("Invalid user ID"));
+                } else {
+                    resolve({ ...user, permissions: ["READ", "WRITE"] });
+                }
+                }, 500);
+            });
+            }
+
+            function step3LoadDashboard(userWithPerms) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                resolve(`Dashboard loaded for ${userWithPerms.name} [${userWithPerms.permissions.join(", ")}]`);
+                }, 500);
+            });
+            }
+
+            // Flat Promise Chain (Clean & Readable!)
+            step1Login("Hein")
+            .then((user) => {
+                console.log("Step 1 Done:", user);
+                return step2GetPermissions(user); // MUST return the next Promise!
+            })
+            .then((userWithPerms) => {
+                console.log("Step 2 Done:", userWithPerms);
+                return step3LoadDashboard(userWithPerms);
+            })
+            .then((dashboardMsg) => {
+                    console.log("Step 3 Done:", dashboardMsg);
+                })
+                .catch((err) => {
+                    // Single .catch() catches errors from ANY step above!
+                    console.error("Chain Error:", err.message);
+                });
+        </script>
+    </body>
+</html>

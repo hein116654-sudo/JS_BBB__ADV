@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            // ==========================================
+            // DAY 3: Promise Fundamentals
+            // ==========================================
+
+            function orderPizza(isShopOpen) {
+            // Promise Lifecycle starts in 'pending' state
+            return new Promise((resolve, reject) => {
+                console.log("Order placed... (State: pending)");
+
+                setTimeout(() => {
+                if (isShopOpen) {
+                    // Transitions from 'pending' -> 'fulfilled'
+                    resolve("🍕 Pepperoni Pizza delivered!");
+                } else {
+                    // Transitions from 'pending' -> 'rejected'
+                    reject(new Error("❌ Sorry, the pizza shop is closed."));
+                }
+                }, 1000);
+            });
+            }
+
+            // Consuming the Promise
+            // orderPizza(true)
+            // .then((result) => {
+            //     console.log("Success:", result);
+            // })
+            // .catch((error) => {
+            //     console.error("Failed:", error.message);
+            // })
+            // .finally(() => {
+            //     // Runs ALWAYS regardless of resolve or reject
+            //     console.log("Order process finished.\n");
+            // });
+
+            // Testing Rejection
+            orderPizza(false)
+            .then((result) => console.log("Success:", result))
+            .catch((error) => console.error("Failed:", error.message));
+        </script>
+    </body>
+</html>
