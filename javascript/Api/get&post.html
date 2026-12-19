@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            const POSTS_URL = "https://jsonplaceholder.typicode.com/posts";
+
+            // 1. GET Request (Default method - reading data with Query Parameters)
+            async function getPostsByUser(userId) {
+            try {
+                const response = await fetch(`${POSTS_URL}?userId=${userId}`);
+                if (!response.ok) throw new Error(`Status: ${response.status}`);
+
+                const posts = await response.json();
+                console.log(`GET -> Found ${posts.length} posts for User #${userId}`);
+                console.log("First Post Title:", posts[0].title);
+            } catch (err) {
+                console.error("GET Error:", err.message);
+            }
+            }
+
+            // 2. POST Request (Creating new data on the server)
+            async function createNewPost(title, body, userId) {
+            try {
+                const response = await fetch(POSTS_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json; charset=UTF-8" // Tell server we're sending JSON
+                },
+                body: JSON.stringify({
+                    title,
+                    body,
+                    userId
+                })
+                });
+
+                if (!response.ok) throw new Error(`Status: ${response.status}`);
+
+                const createdPost = await response.json();
+                console.log("POST (201 Created) ->", createdPost);
+            } catch (err) {
+                console.error("POST Error:", err.message);
+            }
+            }
+
+            async function run() {
+            await getPostsByUser(1);
+            await createNewPost("Learning Fetch API", "POST requests send JSON body!", 1);
+            }
+            run();
+        </script>
+    </body>
+</html>

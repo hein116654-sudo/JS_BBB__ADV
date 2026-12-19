@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            const API_URL = "https://jsonplaceholder.typicode.com/users/1";
+
+            // 1. Using async/await (Recommended & Cleaner)
+            async function getUserData() {
+            try {
+                console.log("Fetching user...");
+
+                // Step 1: Send HTTP Request (returns a Response object)
+                const response = await fetch(API_URL);
+
+                // Step 2: Check if HTTP response status is successful (200-299)
+                if (!response.ok) {
+                throw new Error(`HTTP Error! Status: ${response.status}`);
+                }
+
+                // Step 3: Parse JSON body into a JavaScript Object (also returns a Promise)
+                const user = await response.json();
+
+                console.log("User Data:", {
+                name: user.name,
+                email: user.email,
+                city: user.address.city
+                });
+            } catch (error) {
+                console.error("Fetch failed:", error.message);
+            }
+            }
+
+            getUserData();
+        </script>
+    </body>
+</html>
