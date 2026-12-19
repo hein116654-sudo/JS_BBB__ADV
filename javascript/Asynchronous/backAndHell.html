@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            // Callback & Callback Hell
+
+            function loginUser(username, callback) {
+            setTimeout(() => {
+                console.log(`Logged in as ${username}`);
+                callback(null, { userId: 101, username });
+            }, 500);
+            }
+
+            function getUserProfile(userId, callback) {
+            setTimeout(() => {
+                console.log(`Fetched profile for ID ${userId}`);
+                callback(null, { userId, role: "Developer" });
+            }, 500);
+            }
+
+            function getUserProjects(role, callback) {
+            setTimeout(() => {
+                console.log(`Fetched projects for ${role}`);
+                callback(null, ["E-Commerce", "Chat App"]);
+            }, 500);
+            }
+
+            // CALLBACK HELL (Nested deeply -> hard to read, hard to handle errors!)
+            console.log("Starting nested callbacks...");
+
+            loginUser("Hein", (err, user) => {
+            if (err) return console.error(err);
+
+            getUserProfile(user.userId, (err, profile) => {
+                if (err) return console.error(err);
+
+                getUserProjects(profile.role, (err, projects) => {
+                if (err) return console.error(err);
+
+                console.log("Final Projects:", projects);
+                });
+            });
+            });
+        </script>
+    </body>
+</html>

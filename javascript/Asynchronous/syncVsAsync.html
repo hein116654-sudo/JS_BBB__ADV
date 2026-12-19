@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+           //Synchronous vs Asynchronous
+
+            // 1. Synchronous (Blocking - runs strictly line by line)
+            console.log("1. Sync: Start");
+            console.log("2. Sync: Processing...");
+            console.log("3. Sync: End");
+
+            console.log("--------------------------------");
+
+            // 2. Asynchronous (Non-blocking - Event Loop in action)
+            console.log("A. Sync: Ordered coffee");
+
+            // Macrotask (Task Queue)
+            setTimeout(() => {
+            console.log("D. Async (setTimeout 0ms): Coffee is ready!");
+            }, 0);
+
+            // Microtask (Microtask Queue - Promises always have HIGHER priority than setTimeout!)
+            Promise.resolve().then(() => {
+            console.log("C. Async (Promise Microtask): Payment confirmed!");
+            });
+
+            console.log("B. Sync: Checking phone while waiting");
+
+            /*
+            Expected Output Order:
+            A -> B -> C (Microtask) -> D (Macrotask)
+            Event Loop always finishes Call Stack first, then Microtasks, then Macrotasks!
+            */
+        </script>
+    </body>
+</html>

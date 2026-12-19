@@ -1,5 +1,5 @@
 // ==========================================
-// DAY 3: Hoisting
+//Hoisting
 // ==========================================
 
 // 1. Variable Hoisting with 'var'
@@ -26,10 +26,11 @@ try {
 var sayHi = function () {
   console.log("Hi!");
 };
+const sayHello = () => console.log("Hello!");
 
 try {
   sayHello(); // 'const' is in Temporal Dead Zone -> throws ReferenceError!
 } catch (err) {
   console.log("const Arrow Function:", err.name, "-", err.message);
 }
-const sayHello = () => console.log("Hello!");
+

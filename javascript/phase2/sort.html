@@ -25,7 +25,8 @@
             // console.log([...nums].sort()); // [10, 100, 2, 25, 5] -> WRONG for numbers!
 
             // Correct Numeric Sort (Use spread [...] to avoid mutating original 'nums')
-            const ascending = [...nums].sort((a, b) => a - b);
+            // const ascending = [...nums].sort((a, b) => a - b);
+            const ascending = nums.sort((a, b) => a - b);
             const descending = [...nums].sort((a, b) => b - a);
 
             console.log("Original nums (safe):", nums);

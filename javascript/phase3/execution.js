@@ -19,7 +19,9 @@
 */
 
 // Step-by-step Trace Example:
+console.log(n);
 var n = 2; // Creation Phase: n = undefined | Execution Phase: n = 2
+console.log(n);
 
 // Creation Phase: square = function definition { ... }
 function square(num) {

@@ -13,6 +13,11 @@
             function greetUser(name, callback) {
             console.log(`Preparing greeting for ${name}...`);
             callback(name); // Calling the passed-in function
+            //formalGreeting(name);
+
+            // (person) => {
+            // console.log(`Mingalaba, ${person}!`);
+            // }
             }
 
             function formalGreeting(person) {
@@ -30,6 +35,8 @@
             greetUser("Kyaw", (person) => {
             console.log(`Mingalaba, ${person}!`);
             });
+            //"Kyaw"
+            //(person) => {console.log(`Mingalaba, ${person}!`);}
 
             // 3. Asynchronous Callback (Simulating a Server Request)
             function fetchUserData(userId, onSuccess) {
@@ -38,7 +45,7 @@
             setTimeout(() => {
                 const fakeUser = { id: userId, name: "Hla Hla", role: "Developer" };
                 onSuccess(fakeUser); // Executed 1.5 seconds later
-            }, 1500);
+            }, 5000);
             }
 
             fetchUserData(101, (user) => {

@@ -22,9 +22,11 @@
             const counterA = createCounter();
             const counterB = createCounter();
 
+            console.log(counterA);
             console.log("Counter A:", counterA()); // 1
             console.log("Counter A:", counterA()); // 2
             console.log("Counter B:", counterB()); // 1 (Independent state!)
+            console.log("Counter A:", counterA());
 
             // 2. Real-world Closure: Data Privacy (Bank Account)
             function createBankAccount(owner, initialBalance) {
@@ -52,8 +54,9 @@
             }
 
             const myAccount = createBankAccount("Mg Mg", 500);
+            console.log(myAccount);
             myAccount.deposit(200);
-            myAccount.withdraw(100);
+            myAccount.withdraw(750);
             console.log("Current Balance:", myAccount.getBalance()); // 600
             console.log("Direct access to balance:", myAccount.balance); // undefined (Protected!)            
         </script>

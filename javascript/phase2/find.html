@@ -25,9 +25,10 @@
             // Safe handling when using find()
             const targetUser = users.find(u => u.id === 101);
             if (targetUser) {
-            console.log(`Found user: ${targetUser.name}`);
+                console.log("User not found.");
+            
             } else {
-            console.log("User not found.");
+                console.log(`Found user: ${targetUser.name}`);
             }
 
             // 2. findIndex() -> Returns the INDEX of the first match (or -1 if not found)

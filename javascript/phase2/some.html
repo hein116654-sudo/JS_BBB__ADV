@@ -24,13 +24,13 @@
 
             // 3. Real-world Example: Form & Cart Validation
             const formFields = [
-            { field: "username", value: "aung123" },
+            { field: "username", value: "    aung123    " },
             { field: "email", value: "aung@mail.com" },
             { field: "password", value: "" }
             ];
 
             const isFormComplete = formFields.every(item => item.value.trim() !== "");
-            console.log("Is form ready to submit?:", isFormComplete); // false
+            console.log("Is form ready to submit?:", isFormComplete);
 
             const shoppingCart = [
             { name: "Shirt", inStock: true },
@@ -40,7 +40,7 @@
             const hasOutOfStock = shoppingCart.some(item => !item.inStock);
             if (hasOutOfStock) {
             console.log("Warning: Some items in your cart are out of stock!");
-            }            
+            }       
         </script>
     </body>
 </html>

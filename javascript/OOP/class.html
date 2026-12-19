@@ -5,9 +5,7 @@
     </head>
     <body>
         <script>
-            // ==========================================
-            // DAY 6: Classes, Inheritance & Prototype
-            // ==========================================
+            //  Classes, Inheritance & Prototype
 
             // 1. Base (Parent) Class
             class Person {
@@ -52,7 +50,7 @@
             console.log("Has own 'name'?:", Object.hasOwn(dev, "name")); // true
             console.log("Has own 'code'?:", Object.hasOwn(dev, "code")); // false (lives on Developer.prototype)
             console.log("Prototype match:", Object.getPrototypeOf(dev) === Developer.prototype); // true
-            console.log("dev instanceof Person:", dev instanceof Person);       // true
+            console.log("dev instanceof Person:", dev instanceof Person);       // true include prototype
             console.log("dev instanceof Developer:", dev instanceof Developer); // true
         </script>
     </body>

@@ -39,6 +39,7 @@ console.log("typeof undeclared variable:", typeof neverDeclared); // "undefined"
 try {
   console.log(typeof tdzVar); // ReferenceError! (Not safe inside TDZ)
 } catch (err) {
-  console.log("typeof inside TDZ:", err.name);
+  console.log("typeof inside TDZ:", err.name, "-", err.message);
 }
 const tdzVar = "Hello";
+

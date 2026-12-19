@@ -5,19 +5,12 @@
     </head>
     <body>
         <script>
-            // ==========================================
-            // DAY 5: Constructor Functions
-            // ==========================================
-
-            // Convention: Constructor Functions start with a Capital Letter
+            //Constructor Functions
+            
             function Employee(name, role, salary) {
-            // When called with 'new':
-            // 1. A new empty object {} is created
-            // 2. 'this' is pointed to that new object
             this.name = name;
             this.role = role;
             this.salary = salary;
-            // 3. The object is automatically returned
             }
 
             // Put shared methods on .prototype so every instance shares ONE copy (saves memory!)
