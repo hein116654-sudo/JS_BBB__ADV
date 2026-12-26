@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            const SINGLE_POST_URL = "https://jsonplaceholder.typicode.com/posts/1";
+
+            // 1. PUT -> Replaces the ENTIRE resource (must send all fields)
+            async function replacePost() {
+            const res = await fetch(SINGLE_POST_URL, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                id: 1,
+                title: "Completely Replaced Title",
+                body: "New body content",
+                userId: 1
+                })
+            });
+            const data = await res.json();
+            console.log("PUT (Full Replace):", data);
+            }
+
+            // 2. PATCH -> Updates ONLY specific fields (partial update)
+            async function updatePostTitle() {
+            const res = await fetch(SINGLE_POST_URL, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                title: "Only Title Updated via PATCH"
+                })
+            });
+            const data = await res.json();
+            console.log("PATCH (Partial Update):", data);
+            }
+
+            // 3. DELETE -> Removes a resource from the server
+            async function deletePost() {
+            const res = await fetch(SINGLE_POST_URL, {
+                method: "DELETE"
+            });
+            console.log("DELETE Status:", res.status, res.ok ? "(Deleted Successfully)" : "(Failed)");
+            }
+
+            async function run() {
+            await replacePost();
+            await updatePostTitle();
+            await deletePost();
+            }
+            run();
+        </script>
+    </body>
+</html>

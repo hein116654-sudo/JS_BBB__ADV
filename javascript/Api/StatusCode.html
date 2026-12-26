@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            // ==========================================
+            // DAY 4: HTTP Status Codes
+            // ==========================================
+
+            /*
+            Common HTTP Status Codes:
+            - 200 OK           : Request succeeded
+            - 201 Created      : Resource created (POST)
+            - 400 Bad Request  : Invalid data sent by client
+            - 401 Unauthorized : Login / Token required
+            - 403 Forbidden    : Logged in, but no permission
+            - 404 Not Found    : URL or Resource does not exist
+            - 500 Server Error : Something crashed on the backend server
+            */
+
+            async function fetchWithStatusHandling(url) {
+            try {
+                const response = await fetch(url);
+                console.log(`URL: ${url} -> Status: ${response.status}`);
+
+                if (response.status === 404) {
+                throw new Error("404: Requested resource was not found.");
+                } else if (response.status === 401 || response.status === 403) {
+                throw new Error(`${response.status}: Authentication or Permission denied.`);
+                } else if (response.status >= 500) {
+                throw new Error(`${response.status}: Server is having trouble. Try again later.`);
+                } else if (!response.ok) {
+                throw new Error(`Unexpected HTTP error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log("Success! Data title:", data.title);
+            } catch (error) {
+                console.error("Handled Error:", error.message);
+            }
+            }
+
+            async function run() {
+            await fetchWithStatusHandling("https://jsonplaceholder.typicode.com/posts/1");     // 200 OK
+            await fetchWithStatusHandling("https://jsonplaceholder.typicode.com/posts/99999"); // 404 Not Found
+            }
+            run();
+        </script>
+    </body>
+</html>
