@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Day 6 - Browser Storage</title>
+</head>
+<body>
+  <h2>Open Console (F12) -> Application Tab to inspect Storage!</h2>
+  <button id="clearBtn">Clear Local & Session Storage</button>
+
+  <script>
+    // DAY 6: LocalStorage, SessionStorage, Cookies
+
+    // --- 1. localStorage (Persists even after closing browser | ~5MB) ---
+    // Note: Storage only stores STRINGS, so use JSON.stringify/parse for Objects/Arrays!
+    const settings = { theme: "dark", fontSize: 16 };
+    localStorage.setItem("appSettings", JSON.stringify(settings));
+
+    const savedSettings = JSON.parse(localStorage.getItem("appSettings"));
+    console.log("localStorage ->", savedSettings);
+
+    // --- 2. sessionStorage (Cleared automatically when tab/window closes | ~5MB) ---
+    sessionStorage.setItem("currentTabStep", "Step 2: Payment");
+    console.log("sessionStorage ->", sessionStorage.getItem("currentTabStep"));
+
+    // --- 3. Cookies (Small ~4KB | Automatically sent to server with HTTP requests) ---
+    // Set a cookie that expires in 1 day (86400 seconds)
+    document.cookie = "username=Hein; max-age=86400; path=/; SameSite=Lax";
+    console.log("document.cookie ->", document.cookie);
+
+    // Button to remove stored items
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      localStorage.removeItem("appSettings");
+      sessionStorage.clear();
+      console.log("Cleared localStorage and sessionStorage!");
+    });
+  </script>
+</body>
+</html>

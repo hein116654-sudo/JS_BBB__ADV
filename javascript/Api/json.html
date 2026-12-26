@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+        <script>
+            // DAY 5: JSON.parse & JSON.stringify
+            const userProfile = {
+            id: 1,
+            name: "Hein",
+            skills: ["HTML", "CSS", "JavaScript"],
+            isActive: true,
+            // Note: Functions and 'undefined' are automatically skipped by JSON.stringify!
+            greet() { console.log("Hi"); },
+            tempNote: undefined
+            };
+
+            // 1. JSON.stringify() -> JS Object to JSON String
+            const jsonString = JSON.stringify(userProfile);
+            console.log("JSON String:", jsonString);
+            console.log("Type:", typeof jsonString); // string
+
+            // Pretty-printing JSON (2-space indentation)
+            console.log("Pretty JSON:\n" + JSON.stringify(userProfile, null, 2));
+
+            // 2. JSON.parse() -> JSON String back to JS Object
+            const parsedObject = JSON.parse(jsonString);
+            console.log("Parsed Object Name:", parsedObject.name);
+            console.log("Parsed Skills:", parsedObject.skills);
+
+            // 3. Safe Parsing with try...catch (Invalid JSON throws SyntaxError)
+            function safeJsonParse(str) {
+            try {
+                return JSON.parse(str);
+            } catch (err) {
+                console.error("Invalid JSON format:", err.message);
+                return null;
+            }
+            }
+
+            console.log("Valid parse:", safeJsonParse('{"city":"Yangon"}'));
+            console.log("Invalid parse:", safeJsonParse("{city: 'Yangon'}")); // Missing double quotes
+        </script>
+    </body>
+</html>
